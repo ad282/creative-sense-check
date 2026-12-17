@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>広告バナーのお気に入り選び</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="クリエイティブ制作者の採用面接で、広告バナーの好みや見方を話してもらうためのページ。18枚の広告バナーを一覧で見せ、候補者に広告として良いと思うものを複数選んでもらう。広告向き・微妙・明らかにダサいの3種類が混ざっており、面接官は答え合わせで見る目と理由を評価し、結果をコピーできる。バナー選び、デザインの意見交換。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151311,#efebe6);--pn:light-dark(#fff,#23201d);--ln:light-dark(#cfc9c0,#3b3632);--mu:light-dark(#5e5850,#aaa39a);--ac:#c8371e;--g:light-dark(#1d6b3a,#6fd39a);--m:light-dark(#9a6a00,#f0c056);--b:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 'Zen Kaku Gothic New',system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border-radius:8px;min-height:44px;padding:0 16px;background:var(--pn);border:1px solid var(--ln)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+header{background:#151311;color:#f3efe9;padding:16px max(4vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;max-width:1240px;margin:auto}
+h1{font-size:clamp(20px,3vw,28px);line-height:1.1;margin:0;font-weight:900}
+.who{display:flex;gap:8px;align-items:center;font-size:14px}
+.who input{background:#2a2622;border:1px solid #4a443e;border-radius:8px;height:44px;padding:0 12px;font-size:16px;width:12em;color:#fff}
+main{max-width:1240px;margin:auto;padding:20px max(4vw,16px) 56px}
+.ask{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+h2{font-size:clamp(20px,2.6vw,30px);line-height:1.3;margin:0}
+.count{font-weight:900;font-size:18px;background:var(--ink);color:var(--bg);padding:6px 16px;border-radius:99px;white-space:nowrap}
+.sub{color:var(--mu);margin:4px 0 0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:clamp(10px,1.6vw,18px)}
+.card{position:relative;background:var(--pn);border:3px solid transparent;border-radius:12px;padding:6px;cursor:pointer;transition:border-color .12s}
+.card img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:7px}
+.card.on{border-color:var(--ac)}
+.card .no{position:absolute;left:12px;top:12px;background:rgb(0 0 0/.72);color:#fff;font-weight:900;font-size:14px;min-width:30px;height:30px;border-radius:99px;display:grid;place-items:center;padding:0 8px}
+.card .ck{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;background:rgb(255 255 255/.9);border:2px solid #999;display:grid;place-items:center;font-weight:900;color:#fff}
+.card.on .ck{background:var(--ac);border-color:var(--ac)}
+.card .zoom{position:absolute;right:12px;bottom:12px;min-height:36px;padding:0 10px;font-size:13px;background:rgb(255 255 255/.92);color:#111;border:0}
+.tag{display:none;margin:8px 4px 2px;font-size:14px;font-weight:700;align-items:center;gap:6px;flex-wrap:wrap}
+.reveal .tag{display:flex}
+.tag b{padding:1px 10px;border-radius:99px;color:#fff;font-size:13px}
+.t-g b{background:#1d6b3a}.t-m b{background:#a87400}.t-b b{background:#b3261e}
+.tag i{font-style:normal;font-weight:500;color:var(--mu);font-size:13px}
+.reveal .card.ok{outline:3px solid var(--g);outline-offset:-3px}
+.reveal .card.ng{outline:3px dashed var(--b);outline-offset:-3px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;align-items:center}
+.go{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;padding:0 22px}
+details{margin-top:28px;background:var(--pn);border:1px dashed var(--ac);border-radius:14px}
+summary{cursor:pointer;padding:12px 16px;font-weight:700;min-height:44px;display:flex;align-items:center;gap:8px}
+summary small{color:var(--mu);font-weight:500}
+.pb{padding:0 16px 18px;display:grid;gap:16px}
+.sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.sw button.on,.rate button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media(max-width:760px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k{background:var(--bg);border-radius:12px;padding:12px 14px}
+.k div:first-child{font-size:14px;color:var(--mu)}
+.big{font-size:36px;font-weight:900;line-height:1.1}
+.big small{font-size:16px;color:var(--mu)}
+.k.g .big{color:var(--g)}.k.m .big{color:var(--m)}.k.b .big{color:var(--b)}
+.verdict{font-size:20px;font-weight:900}
+.verdict span{color:var(--ac)}
+.pb h3{font-size:14px;margin:0 0 4px;color:var(--mu)}
+.pb ul{margin:0;padding-left:1.2em}
+.rate{display:flex;flex-wrap:wrap;gap:8px}
+textarea{width:100%;min-height:110px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);padding:12px;font-size:16px}
+.hint{font-size:13px;color:var(--mu)}
+/* 拡大表示 */
+.lb{position:fixed;inset:0;background:rgb(10 9 8/.92);z-index:9;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:16px max(2vw,12px);color:#f3efe9}
+.lb .im{display:grid;place-items:center;min-height:0}
+.lb img{max-width:100%;max-height:calc(100vh - 32px);border-radius:8px}
+.lb aside{width:300px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.lb aside button{background:#2a2622;border-color:#4a443e;color:#fff}
+.lb aside .sel.on{background:var(--ac);border-color:var(--ac)}
+.lb .n{font-size:28px;font-weight:900}
+.lb .note{background:#2a2622;border-radius:10px;padding:12px;font-size:15px}
+.lb .note p{margin:6px 0 0}
+.lb .row{display:flex;gap:8px}.lb .row button{flex:1}
+@media(max-width:760px){.lb{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;overflow:auto}.lb aside{width:auto}.lb img{max-height:60vh}}
+.dlg{position:fixed;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px;z-index:10}
+.dlg>div{background:var(--pn);border-radius:14px;padding:20px;max-width:420px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>広告バナーのお気に入り選び</h1>
+    <label class="who">候補者名 <input id="cand" placeholder="例：山田 花子" autocomplete="off"></label>
+  </div>
+</header>
+<main id="main">
+  <div class="ask">
+    <div>
+      <h2>広告として「いいな」と思うものを、自由に選んでください。</h2>
+      <p class="sub">正解を当てるものではありません。いくつ選んでも大丈夫です。画像を押すと選択、「拡大」で大きく見られます。</p>
+    </div>
+    <div class="count" id="count">0枚 選択中</div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="bar">
+    <button class="go" id="done">選び終わった</button>
+    <button id="clear">選択をすべて外す</button>
+    <span class="hint">選び終わったら「一番良いのはどれ？」「選ばなかった中で惜しいのは？」と聞いてみてください。</span>
+  </div>
+
+  <details id="panel">
+    <summary>面接官メモ <small>（候補者には見せない）</small></summary>
+    <div class="pb" id="pb"></div>
+  </details>
+</main>
+<div id="lb"></div>
+<div id="dlg"></div>
+
+<script>
+{
+/* t: g=広告向き m=微妙 b=明らかにダサい */
+const C=[
+{t:'g',name:'美容液（30代女性向け）',why:'モデルの肌と商品を大きく見せ、縦書きの明朝で上質感を出している。効果は丸いアイコン3つに整理し、下部に価格とボタンを置いて「見る→分かる→押す」の流れができている。情報は多いが色をピンクベージュにそろえているので上品にまとまっている。',ask:'情報量は多いのに、ごちゃっとして見えないのはなぜ？'},
+{t:'b',name:'新築マンション',why:'情報を全部詰め込み、色も書体も多すぎる。余白がなく視線の置き場がない。高額商材なのに安売りチラシのようで、物件の格が下がる。',ask:'自分が直すなら、どの情報を残す？'},
+{t:'m',name:'冬の北海道旅行',why:'写真はきれいだが、白い文字が明るい空に溶けてほぼ読めない。スマホのフィードでは致命的。写真の暗い部分に置く・帯や暗いグラデを敷くなどで解決できる。',ask:'写真はきれいだけど、広告として何が問題？'},
+{t:'g',name:'年末セール',why:'「SALE」と「50%OFF」を極端に大きくし（ジャンプ率が高い）、0.5秒で何の広告か伝わる。周りの商品写真で「何が安くなるか」も分かり、丸いバッジで特典を補足。色はオレンジ・白・黒にそろえている。',ask:'この広告の一番の強みを一言で言うと？'},
+{t:'m',name:'AI議事録ツール',why:'整ってはいるが、紫〜青のグラデ・光る脳・ロボットの手というAI広告の典型。何ができて何が嬉しいのかが具体的でなく、他社と区別がつかない。',ask:'「AIっぽい」「どこかで見た」と感じる理由は？'},
+{t:'b',name:'ジム入会キャンペーン',why:'縁取りと影が何重にもかかって読みにくい。写真の縦横比が崩れている。一番大事な「入会金0円」が小さく、申込の導線もない。揃えもバラバラ。',ask:'改善点をできるだけ挙げてください'},
+{t:'g',name:'スマホゲーム事前登録',why:'金の装飾文字・キャラクター・段階特典と要素は多いが、ゲーム広告の「型」どおりに整理されていて、見出し→特典→ボタンの順に読める。10〜20代向けのフィードで指を止める力がある。上品＝正解ではないことが分かるか。',ask:'派手なのにダサく見えないのはなぜ？（2番・11番との違いは？）'},
+{t:'m',name:'カフェの冬限定メニュー',why:'写真の雰囲気は良いが、文字が小さすぎて何の広告か分からない。ブランドの投稿ならアリだが、広告としては何を伝えたいかが届かない。',ask:'オシャレだけど、広告として選ばなかった（選んだ）理由は？'},
+{t:'m',name:'勤怠管理サービス（法人向け）',why:'情報は正しく整っているが、見出し・本文・箇条書きがほぼ同じ大きさで強弱がない。文字が多く、一番の価値が一言で伝わらない。',ask:'BtoBの広告で、まず何を一番大きく見せるべき？'},
+{t:'g',name:'太陽光＋蓄電池',why:'太い見出しで価値を言い切り、「初期費用0円」の0だけを黄色で大きくして一番の不安（費用）に答えている。家の写真で具体的に想像でき、最後に黄色のボタン。青と白で信頼感、黄色は強調とボタンだけに使っている。',ask:'黄色はどこに使われている？それはなぜ？'},
+{t:'b',name:'英会話スクール',why:'書体が5種類混在、虹色背景、クリップアートの寄せ集め。情報の優先順位もなく、学校としての信頼感が出ない。',ask:'—（選んだ場合は理由を聞く）'},
+{t:'m',name:'美容サロン（フェイシャル）',why:'写真と色は上品だが、見出しの改行位置が悪い（「今／なら」「半／額」「ご案／内」）。行間も詰まっていて読みにくい。日本語の文字組みに気づけるか。',ask:'見出しをよく読んでみて。気になるところは？'},
+{t:'b',name:'ラーメン テイクアウト',why:'一見派手で整っているが、AIで作ったままの見た目。つやを盛りすぎた料理写真、筆文字風ロゴ・縁取り・影・斜めの帯を全部のせにした文字、どこかで見たような構成で、店の個性や実在感がない。見る人に「AIで作った広告」と気づかれると、店への信頼も下がる。',ask:'この広告、どこかAIっぽいと感じる？それはどこ？'},
+{t:'m',name:'資産運用セミナー',why:'崩れてはいないが、作り笑顔のストック写真・青グラデ・アイコン付きカード3つというテンプレート。印象に残らず、どこの会社か分からない。',ask:'無難にまとまっているけど、何が足りない？'},
+{t:'b',name:'歯科ホワイトニング',why:'黒×黄のポップ体で医療の清潔感・信頼感がない。「業界最安」「激安」や説明なしのビフォーアフターは医療広告ガイドライン上も使えない。',ask:'医療系の広告で気をつけることを知っている？'},
+{t:'m',name:'注文住宅 相談予約',why:'全体は整っているが、ボタンが3つとも背景と同系色で埋もれ、どれを押せばよいか分からない。行動を1つに絞り、反対色のボタンにすべき。',ask:'この中で一番押してほしいボタンはどれ？どう目立たせる？'},
+{t:'g',name:'Webデザイナー求人',why:'帯付きの太い見出しで「未経験から」を言い切り、待遇はチェック付き3項目に整理。働く姿の写真で雰囲気が伝わり、「カジュアル面談」という押しやすいボタンで応募のハードルを下げている。色は青でそろえている。',ask:'良い点と、あえて直すならどこ？'},
+{t:'g',name:'定食屋 テイクアウト弁当',why:'自然光で撮った素直な料理写真が主役で、つや・湯気・縁取り・帯などの盛りすぎた装飾がない。見出し1行＋条件1行、店名と電話予約だけと情報を絞り、色も生成り・墨・朱の3色。実在の店らしい落ち着きがあり信頼できる。13番（ラーメン）との違いを説明できるか。',ask:'13番のラーメンと比べて、どちらに行きたい？それはなぜ？'}
+];
+const TL={g:'広告向き',m:'微妙',b:'ダサい'};
+const RL=[['◎','具体的に言語化できた',2],['○','なんとなく言えた',1],['△','理由が出なかった',0]];
+const nG=C.filter(c=>c.t==='g').length,nM=C.filter(c=>c.t==='m').length,nB=C.filter(c=>c.t==='b').length;
+
+let S={name:'',sel:[],reveal:false,panel:false,rate:null,best:null,memo:''};
+let Z=-1; // 拡大中の番号
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=i=>`img/c${String(i+1).padStart(2,'0')}.jpg`;
+const on=i=>S.sel.includes(i);
+const KEY='banner-pick-v1';
+const snap=()=>{window.claude?.hot?.snapshot?.(()=>S);if(!window.claude?.hot)try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+function score(){
+  const g=C.filter((c,i)=>c.t==='g'&&on(i)).length,m=C.filter((c,i)=>c.t==='m'&&on(i)).length,b=C.filter((c,i)=>c.t==='b'&&on(i)).length;
+  const right=g+(nM-m)+(nB-b);
+  let v=right>=16?'強い':right>=13?'標準':'要注意';
+  if(b>0)v='要注意';
+  return {g,m,b,right,v};
+}
+
+function grid(){
+  $('main').classList.toggle('reveal',S.reveal);
+  $('grid').innerHTML=C.map((c,i)=>{
+    const ok=(c.t==='g')===on(i);
+    return `<div class="card${on(i)?' on':''}${S.reveal?(ok?' ok':' ng'):''}" data-i="${i}" role="button" tabindex="0" aria-pressed="${on(i)}" aria-label="${i+1}番">
+    <img src="${img(i)}" alt="${i+1}番の広告" loading="lazy"><span class="no">${i+1}</span><span class="ck">${on(i)?'✓':''}</span>
+    <button class="zoom" data-z="${i}">拡大</button>
+    <div class="tag t-${c.t}"><b>${TL[c.t]}</b>${c.name}${S.best===i?'<i>★一番に選んだ</i>':''}</div></div>`}).join('');
+  $('count').textContent=`${S.sel.length}枚 選択中`;
+}
+
+function panel(){
+  const s=score();
+  const miss=C.map((c,i)=>[c,i]).filter(([c,i])=>(c.t==='g')!==on(i));
+  $('pb').innerHTML=`
+  <div class="sw"><button id="rv" class="${S.reveal?'on':''}">${S.reveal?'答え合わせを隠す':'答え合わせを表示'}</button><span class="hint">表示すると、一覧の各画像の下に「広告向き／微妙／ダサい」が出ます。緑の枠＝判断が合っている、赤の点線＝ずれている。</span></div>
+  <div class="sum">
+   <div class="k"><div>正しく判断できた枚数</div><div class="big">${s.right}<small> / ${C.length}</small></div></div>
+   <div class="k g"><div>広告向きを選べた</div><div class="big">${s.g}<small> / ${nG}</small></div></div>
+   <div class="k m"><div>微妙を選んでしまった</div><div class="big">${s.m}<small> / ${nM}</small></div></div>
+   <div class="k b"><div>ダサいを選んでしまった</div><div class="big">${s.b}<small> / ${nB}</small></div></div>
+  </div>
+  <div class="verdict">判定の目安：<span>${s.v}</span></div>
+  <p class="hint" style="margin:-8px 0 0">16以上＝強い／13〜15＝標準／12以下＝要注意。ダサいを1枚でも選んだら要注意。微妙を3枚以上選ぶ人は「整っていれば良し」と見ている可能性あり（広告としての効き目まで見られていない）。</p>
+  <div><h3>判断がずれた画像（${miss.length}枚）と聞くこと</h3>${miss.length?`<ul>${miss.map(([c,i])=>`<li><b>${i+1}番 ${c.name}</b>（${TL[c.t]}・${on(i)?'選んだ':'選ばなかった'}）…「${c.ask}」</li>`).join('')}</ul>`:'<p style="margin:0">ずれなし</p>'}</div>
+  <div><h3>候補者が「一番良い」と言ったもの</h3><div class="rate">${C.map((c,i)=>`<button data-best="${i}" class="${S.best===i?'on':''}" style="min-width:44px;padding:0 10px">${i+1}</button>`).join('')}</div></div>
+  <div><h3>理由の言語化</h3><div class="rate">${RL.map(([m,t,v])=>`<button data-rate="${v}" class="${S.rate===v?'on':''}">${m} ${t}</button>`).join('')}</div></div>
+  <div><h3>見どころ</h3><ul><li>7番（ゲーム）：派手でもターゲットに合っていれば広告向き。2番・11番（派手でダサい）と見分けられるか。「シンプル＝良い」で落とす人は、目的より好みで見ている。</li><li>12番（美容サロン）・3番（北海道）：きれいだが読めない／改行が悪い。細部まで読めているか。</li><li>5番（AI）・14番（セミナー）：整っているがありがち。13番（ラーメン）はAIで作ったままの見た目で、18番（弁当）と見比べるとよく分かる。AIっぽさに気づけるか、AIが作ったままの品質で満足しないか。</li></ul></div>
+  <div><h3>面接メモ</h3><textarea id="memo" placeholder="印象に残った発言、強み・気になった点など">${esc(S.memo)}</textarea></div>
+  <div class="sw"><button class="go" id="copy">結果をコピー</button><button id="reset">次の候補者へ（リセット）</button><span id="msg" class="hint" role="status"></span></div>`;
+  $('panel').open=S.panel;
+}
+
+function lb(){
+  if(Z<0){$('lb').innerHTML='';return}
+  const c=C[Z];
+  $('lb').innerHTML=`<div class="lb" role="dialog" aria-modal="true" aria-label="${Z+1}番を拡大"><div class="im"><img src="${img(Z)}" alt="${Z+1}番の広告"></div>
+  <aside><div class="n">${Z+1} <span style="font-size:16px;font-weight:500">/ ${C.length}</span></div>
+  <button class="sel${on(Z)?' on':''}" id="lsel">${on(Z)?'✓ 選択中（外す）':'これを選ぶ'}</button>
+  <div class="row"><button id="lprev">← 前</button><button id="lnext">次 →</button></div>
+  <button id="lclose">閉じる（Esc）</button>
+  ${S.reveal?`<div class="note"><b>${TL[c.t]}</b>｜${c.name}<p>${c.why}</p><p>聞くこと：${c.ask}</p></div>`:''}
+  </aside></div>`;
+}
+
+function text(){
+  const s=score(),pick=S.sel.slice().sort((a,b)=>a-b);
+  const rr=RL.find(x=>x[2]===S.rate);
+  return [`【広告バナーのお気に入り選び】${S.name||'候補者'}`,
+   `判定：${s.v}（正しく判断 ${s.right}/${C.length}）`,
+   `広告向きを選べた ${s.g}/${nG}｜微妙を選んだ ${s.m}/${nM}｜ダサいを選んだ ${s.b}/${nB}`,
+   `選んだ画像：${pick.map(i=>`${i+1}(${TL[C[i].t]})`).join('、')||'なし'}`,
+   `一番良いと言ったもの：${S.best!=null?`${S.best+1}番 ${C[S.best].name}（${TL[C[S.best].t]}）`:'未記録'}`,
+   `理由の言語化：${rr?rr[0]+' '+rr[1]:'未記録'}`,
+   `メモ：${S.memo||'なし'}`].join('\n');
+}
+
+function render(){$('cand').value=S.name;grid();panel();lb();snap()}
+const tog=i=>{S.sel=on(i)?S.sel.filter(x=>x!==i):[...S.sel,i];grid();panel();lb();snap()};
+
+document.addEventListener('click',e=>{
+  const z=e.target.closest('[data-z]');if(z){Z=+z.dataset.z;lb();return}
+  const card=e.target.closest('.card');if(card){tog(+card.dataset.i);return}
+  const t=e.target.closest('button');if(!t)return;
+  const id=t.id;
+  if(id==='done'){S.panel=true;panel();$('panel').scrollIntoView({behavior:'smooth'});snap();return}
+  if(id==='clear'){S.sel=[];render();return}
+  if(id==='rv'){S.reveal=!S.reveal;render();return}
+  if(t.dataset.best!=null){const v=+t.dataset.best;S.best=S.best===v?null:v;render();return}
+  if(t.dataset.rate!=null){const v=+t.dataset.rate;S.rate=S.rate===v?null:v;panel();snap();return}
+  if(id==='lsel'){tog(Z);return}
+  if(id==='lprev'){Z=(Z+C.length-1)%C.length;lb();return}
+  if(id==='lnext'){Z=(Z+1)%C.length;lb();return}
+  if(id==='lclose'){Z=-1;lb();return}
+  if(id==='copy'){navigator.clipboard?.writeText(text()).then(()=>$('msg').textContent='コピーしました',()=>$('msg').textContent='コピーできませんでした');return}
+  if(id==='reset'){$('dlg').innerHTML=`<div class="dlg"><div><p style="margin-top:0"><b>選択とメモを消して、最初から始めますか？</b><br>コピーしていない結果は残りません。</p><div class="sw"><button class="go" id="yes">消して最初から</button><button id="no">やめる</button></div></div></div>`;return}
+  if(id==='yes'){S={name:'',sel:[],reveal:false,panel:false,rate:null,best:null,memo:''};$('dlg').innerHTML='';render();scrollTo({top:0});return}
+  if(id==='no'){$('dlg').innerHTML='';return}
+});
+document.addEventListener('keydown',e=>{
+  if(Z>=0){
+    if(e.key==='Escape'){Z=-1;lb()}
+    else if(e.key==='ArrowRight'){Z=(Z+1)%C.length;lb()}
+    else if(e.key==='ArrowLeft'){Z=(Z+C.length-1)%C.length;lb()}
+    else if(e.key===' '||e.key==='Enter'){e.preventDefault();tog(Z)}
+    return;
+  }
+  const card=e.target.closest?.('.card');
+  if(card&&(e.key===' '||e.key==='Enter')){e.preventDefault();tog(+card.dataset.i)}
+});
+document.addEventListener('toggle',e=>{if(e.target.id==='panel'){S.panel=e.target.open;snap()}},true);
+document.addEventListener('input',e=>{
+  if(e.target.id==='cand')S.name=e.target.value;
+  if(e.target.id==='memo')S.memo=e.target.value;
+  snap();
+});
+const start=d=>{if(d&&typeof d==='object'&&Array.isArray(d.sel))S={...S,...d};render()};
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else{let d={};try{d=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}start(d)}
+}
+</script>
+</body>
+</html>
